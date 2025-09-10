@@ -3,7 +3,6 @@ import re
 
 app = Flask(__name__)
 
-# Lista de palabras reservadas
 reserved_words = {"for", "if", "while", "else", "return"}
 
 @app.route("/", methods=["GET", "POST"])
@@ -14,7 +13,6 @@ def index():
     if request.method == "POST":
         texto = request.form.get("codigo", "")
 
-        # Tokenizar (soporta operadores dobles como <=, >=, ++, etc.)
         tokens = re.findall(r"[a-zA-Z_]\w*|\d+(?:\.\d+)?|<=|>=|==|\+\+|--|[^\w\s]", texto)
 
         for tok in tokens:
