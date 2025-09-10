@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Analizador Léxico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Analizador Léxico con Conteo</h1>
+
+    <form method="POST">
+        <textarea name="codigo" rows="6" cols="80" placeholder="Escribe tu código aquí...">for ( i=1 ; i <=0 ; i ++ ) { }</textarea><br>
+        <button type="submit">Analizar</button>
+    </form>
+
+    {% if resultado %}
+    <h2>Resultados de Tokens</h2>
+    <table>
+        <tr>
+            <th>Token</th>
+            <th>Palabra Reservada</th>
+            <th>Identificador</th>
+            <th>Número</th>
+            <th>Símbolo</th>
+        </tr>
+        {% for token, tipo in resultado %}
+        <tr>
+            <td>{{ token }}</td>
+            <td>{% if tipo == "Palabra Reservada" %}X{% endif %}</td>
+            <td>{% if tipo == "Identificador" %}X{% endif %}</td>
+            <td>{% if tipo == "Número" %}X{% endif %}</td>
+            <td>{% if tipo == "Símbolo" %}X{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Conteo de Tokens</h2>
+    <table>
+        <tr>
+            <th>Categoría</th>
+            <th>Total</th>
+        </tr>
+        <tr>
+            <td>Palabras Reservadas</td>
+            <td>{{ conteos["Palabra Reservada"] }}</td>
+        </tr>
+        <tr>
+            <td>Identificadores</td>
+            <td>{{ conteos["Identificador"] }}</td>
+        </tr>
+        <tr>
+            <td>Números</td>
+            <td>{{ conteos["Número"] }}</td>
+        </tr>
+        <tr>
+            <td>Símbolos</td>
+            <td>{{ conteos["Símbolo"] }}</td>
+        </tr>
+        <tr style="font-weight: bold;">
+            <td>Total de Tokens</td>
+            <td>{{ conteos["Total"] }}</td>
+        </tr>
+    </table>
+    {% endif %}
+</body>
+</html>
