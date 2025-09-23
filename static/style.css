@@ -15,6 +15,7 @@ textarea {
     padding: 10px;
     width: 60%;
     margin-bottom: 15px;
+    font-size: 14px;
 }
 
 button {
@@ -22,10 +23,11 @@ button {
     color: white;
     border: none;
     padding: 10px 15px;
-    margin-top: 10px;
+    margin: 10px 5px;  /* espacio entre botones */
     border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
+    transition: 0.3s;
 }
 
 button:hover {
@@ -57,4 +59,17 @@ tr:nth-child(even) {
 
 tr:hover {
     background: #dfe6e9;
+}
+
+/* Nueva sección para mensajes del analizador sintáctico */
+.syntax-ok {
+    color: #27ae60;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.syntax-error {
+    color: #c0392b;
+    font-weight: bold;
+    margin-top: 15px;
 }

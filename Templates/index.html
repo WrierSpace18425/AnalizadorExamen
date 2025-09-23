@@ -2,15 +2,16 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Analizador Léxico</title>
+    <title>Analizador Léxico y Sintáctico</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Analizador Léxico con Conteo</h1>
+    <h1>Analizador Léxico con Conteo y Sintaxis</h1>
 
     <form method="POST">
         <textarea name="codigo" rows="6" cols="80" placeholder="Escribe tu código aquí...">for ( i=1 ; i <=0 ; i ++ ) { }</textarea><br>
-        <button type="submit">Analizar</button>
+        <button type="submit" name="accion" value="lexico">Analizar Léxico</button>
+        <button type="submit" name="accion" value="sintactico">Analizar Sintáctico</button>
     </form>
 
     {% if resultado %}
@@ -61,6 +62,29 @@
             <td>{{ conteos["Total"] }}</td>
         </tr>
     </table>
+    {% endif %}
+
+    {% if sintaxis %}
+    <h2>Resultado del Análisis Sintáctico</h2>
+        {{ sintaxis.mensaje }}
+    </p>
+
+    {% if sintaxis.errores %}
+    <table>
+        <tr>
+            <th>Token</th>
+            <th>Tipo</th>
+            <th>Línea</th>
+        </tr>
+        {% for err in sintaxis.errores %}
+        <tr>
+            <td>{{ err.token }}</td>
+            <td>{{ err.tipo }}</td>
+            <td>{{ err.linea }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
     {% endif %}
 </body>
 </html>
