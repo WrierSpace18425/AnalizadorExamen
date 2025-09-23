@@ -13,6 +13,7 @@ def index():
     if request.method == "POST":
         texto = request.form.get("codigo", "")
 
+
         tokens = re.findall(r"[a-zA-Z_]\w*|\d+(?:\.\d+)?|<=|>=|==|\+\+|--|[^\w\s]", texto)
 
         for tok in tokens:
